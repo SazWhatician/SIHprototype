@@ -1,0 +1,214 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* AmaChasi Agricultural Design System - All colors in HSL */
+
+@layer base {
+  :root {
+    /* Agricultural Color Palette */
+    --background: 45 15% 98%;
+    --foreground: 120 15% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 120 15% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 120 15% 15%;
+
+    /* Primary: Rich Agricultural Green */
+    --primary: 120 60% 35%;
+    --primary-foreground: 0 0% 98%;
+    --primary-glow: 120 70% 45%;
+
+    /* Secondary: Vibrant Orange */
+    --secondary: 25 85% 55%;
+    --secondary-foreground: 0 0% 98%;
+
+    /* Muted: Soft Sage */
+    --muted: 120 20% 90%;
+    --muted-foreground: 120 15% 45%;
+
+    /* Accent: Golden Harvest */
+    --accent: 35 90% 65%;
+    --accent-foreground: 120 15% 15%;
+
+    /* Agricultural specific colors */
+    --crop-green: 110 65% 40%;
+    --soil-brown: 25 35% 45%;
+    --sky-blue: 200 70% 60%;
+    --harvest-gold: 45 85% 55%;
+    --warning-orange: 35 85% 60%;
+    --fresh-orange: 25 85% 55%;
+    --deep-orange: 20 90% 50%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 120 20% 85%;
+    --input: 120 20% 95%;
+    --ring: 120 60% 35%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+}
+
+/* Agricultural Design System Extensions */
+@layer base {
+  /* Gradients */
+  .gradient-primary {
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow)));
+  }
+  
+  .gradient-earth {
+    background: linear-gradient(135deg, hsl(var(--soil-brown)), hsl(var(--harvest-gold)));
+  }
+  
+  .gradient-sky {
+    background: linear-gradient(180deg, hsl(var(--sky-blue)), hsl(var(--primary)));
+  }
+
+  .gradient-orange-green {
+    background: linear-gradient(135deg, hsl(var(--fresh-orange)), hsl(var(--primary)));
+  }
+
+  .gradient-vibrant {
+    background: linear-gradient(135deg, hsl(var(--deep-orange)), hsl(var(--secondary)));
+  }
+
+  /* Typography */
+  .text-hero {
+    @apply text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight;
+  }
+  
+  .text-section {
+    @apply text-2xl md:text-3xl font-bold;
+  }
+
+  /* Shadows */
+  .shadow-crop {
+    box-shadow: 0 10px 40px -10px hsl(var(--primary) / 0.3);
+  }
+  
+  .shadow-earth {
+    box-shadow: 0 8px 32px -8px hsl(var(--soil-brown) / 0.4);
+  }
+
+/* Animations & Effects */
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  .animate-glow {
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+  
+  .animate-slide-up {
+    animation: slideUp 0.6s ease-out;
+  }
+  
+  .animate-fade-in {
+    animation: fadeIn 0.8s ease-out;
+  }
+  
+  .animate-scale-in {
+    animation: scaleIn 0.5s ease-out;
+  }
+  
+  .backdrop-blur-lg {
+    backdrop-filter: blur(16px);
+  }
+  
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+  }
+  
+  @keyframes glow {
+    0% { box-shadow: 0 0 20px hsl(var(--primary) / 0.3); }
+    100% { box-shadow: 0 0 40px hsl(var(--primary) / 0.6); }
+  }
+  
+  @keyframes slideUp {
+    0% { opacity: 0; transform: translateY(30px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  
+  @keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+  
+  @keyframes scaleIn {
+    0% { opacity: 0; transform: scale(0.9); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+}
